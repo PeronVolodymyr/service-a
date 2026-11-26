@@ -30,8 +30,10 @@ public class AggregateResource {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public AggregateResponse aggregate() {
-        LOG.info("Handling aggregate request");
+        LOG.info("GET /api/v1/aggregate request received");
         ServiceBInfoResponse serviceBInfo = serviceBService.fetchInfo();
-        return new AggregateResponse(serviceName, "Hello from Service A", serviceBInfo);
+        AggregateResponse response = new AggregateResponse(serviceName, "Hello from Service A", serviceBInfo);
+        LOG.infof("GET /api/v1/aggregate response: %s", response);
+        return response;
     }
 }
