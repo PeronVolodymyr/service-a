@@ -1,6 +1,6 @@
 # service-a
 
-Quarkus caller service for the two-service HTTP reference implementation. Service A calls Service B over HTTP and returns a combined result. This repository contains **application code only** (Kubernetes, ArgoCD, and bootstrap come in later iterations).
+Quarkus caller service for the two-service HTTP reference implementation. Service A calls Service B over HTTP and returns a combined result. This repository owns **application code, tests, and image build**. Kubernetes manifests, ArgoCD, and tag promotion live in the sibling [gitops](../gitops) repo.
 
 ## Prerequisites
 
@@ -107,15 +107,18 @@ Unit/integration-style tests stub Service B with WireMock (no running Service B 
 
 JVM runner: `java -jar target/quarkus-app/quarkus-run.jar`
 
-Stock containerfiles live under `src/main/docker/` for a later image-build iteration.
+## Container image
+
+Build and push an **immutable** tag to the local k3d registry (cluster must already be up via `gitops` `make cluster-up`):
+
+```bash
+./scripts/build-and-push.sh 0.1.0
+```
+
+Override registry if needed: `REGISTRY=k3d-quarkus-registry.localhost:5001 ./scripts/build-and-push.sh 0.1.0`
+
+Promotion (Kustomize `newTag` bump + ArgoCD sync) is done from [gitops](../gitops), not here.
 
 ## Design notes
 
 See [docs/adr/0001-service-a-caller-and-resilience.md](docs/adr/0001-service-a-caller-and-resilience.md).
-
-## Out of scope (later)
-
-- Local Kubernetes / ArgoCD / GitOps manifests
-- Immutable image tagging and promotion scripts
-- Wiring Deployments to `/q/health/live` and `/q/health/ready`
-- Demonstrating B scaled to 0 in-cluster (same failure path as WireMock timeout/5xx tests)
