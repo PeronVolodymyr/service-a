@@ -109,7 +109,7 @@ JVM runner: `java -jar target/quarkus-app/quarkus-run.jar`
 
 ## Container image
 
-Build and push an **immutable** tag to the local k3d registry (cluster must already be up via `gitops` `make cluster-up`):
+Build and push an **immutable** tag to the local k3d registry (cluster must already be up via `gitops` `./scripts/cluster-up.sh`):
 
 ```bash
 ./scripts/build-and-push.sh 0.1.0
